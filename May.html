@@ -59,10 +59,10 @@ function copy(src,w,h){var c=layer(w,h),k=c.getContext('2d');k.imageSmoothingQua
 function fade(k,rgb,stops){var a=k.createLinearGradient(0,0,0,H);stops.forEach(function(s){a.addColorStop(s[0],'rgba('+rgb+','+s[1]+')')});k.fillStyle=a;k.fillRect(0,0,W,H)}
 function picture(){
  if(!img.width)return;g.clearRect(0,0,W,H);g.imageSmoothingQuality='high';g.drawImage(img,0,0,W,H);
- // 越往下越模糊
+ // 
  [[110,.6,.84],[40,.76,1]].forEach(function(b){var m=copy(copy(copy(img,b[0]*4,b[0]*2.25),b[0],b[0]*.5625),W,H),k=m.getContext('2d');
   k.globalCompositeOperation='destination-in';fade(k,'0,0,0',[[0,0],[b[1],0],[b[2],1],[1,1]]);g.drawImage(m,0,0)});
- // 再化进纸的颜色（用透明，底色变化时也不会露边）
+ // 
  g.globalCompositeOperation='destination-in';fade(g,'0,0,0',[[0,1],[.42,1],[.62,.88],[.76,.62],[.88,.26],[.96,.05],[1,0]]);g.globalCompositeOperation='source-over';
 }
 for(i=0;i<200;i++)drops.push([Math.random(),Math.random(),.4+Math.random()*.6]);
